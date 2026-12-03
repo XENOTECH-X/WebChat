@@ -444,7 +444,8 @@
     position: fixed;
     bottom: 10px;
     left: 0;
-    width: 280px;
+    width: 100%;                       /* login page: centered across the whole screen */
+    transition: width .6s ease;        /* slides over to the sidebar once you're signed in */
     text-align: center;
     font-family: monospace;
     font-size: 9px;
@@ -455,9 +456,11 @@
     user-select: none;
   }
 
+  body.in .copyright { width: 280px; }
+
   @media (max-width: 700px) {
     .app { grid-template-columns: 170px 1fr; }
-    .copyright { width: 170px; }
+    body.in .copyright { width: 170px; }
     .msg { max-width: 90%; }
   }
 </style>
@@ -661,12 +664,14 @@ function showAuth() {
   if (ws) { ws.onclose = null; ws.close(); ws = null; }
   setStatus(false);
   $("app").hidden = true; $("auth").hidden = false;
+  document.body.classList.remove("in");
 }
 $("out").onclick = showAuth;
 
 /* ---------- connection ---------- */
 function start() {
   $("auth").hidden = true; $("app").hidden = false;
+  document.body.classList.add("in");
   connect();
 }
 function connect() {
