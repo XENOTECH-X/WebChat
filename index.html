@@ -251,7 +251,7 @@
     font-size: 12px;
     letter-spacing: 1px;
     color: var(--muted);
-    text-transform: uppercase;
+    
     cursor: pointer;
     transition: all 0.15s;
   }
@@ -259,17 +259,7 @@
   .room.active { color: var(--accent); background: rgba(0,255,0,0.04); border-color: var(--border); border-left-color: var(--accent); }
   .room .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .room .u { font-size: 10px; color: #000; background: var(--accent); padding: 0 6px; letter-spacing: 0; }
-  .empty { font-size: 9px; letter-spacing: 2px; color: rgba(0,170,0,0.4); padding: 2px 0 6px; text-transform: uppercase; }
-
-  .net-box {
-    background: #050505;
-    border: 1px solid var(--border);
-    padding: 10px;
-    font-size: 9px;
-    color: var(--muted);
-    letter-spacing: 1px;
-    line-height: 1.8;
-  }
+  .empty { font-size: 9px; letter-spacing: 2px; color: rgba(0,170,0,0.4); padding: 2px 0 6px;  }
 
   /* ── MAIN ── */
   .main { display: grid; grid-template-rows: 1fr auto; overflow: hidden; min-width: 0; }
@@ -370,7 +360,7 @@
   .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .msg-meta { display: flex; align-items: center; gap: 8px; }
   .pfp-hint { margin-top: 8px; text-align: center; font-family: monospace; font-size: 9px; letter-spacing: 1px; color: var(--muted); opacity: 0.6; }
-  .msg-edited { margin-left: 6px; font-family: monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.55; }
+  .msg-edited { margin-left: 6px; font-family: monospace; font-size: 9px; letter-spacing: 1px;  opacity: 0.55; }
   .msg-edit { display: block; width: 100%; min-width: 220px; box-sizing: border-box; resize: none; font: inherit; color: var(--accent); background: #050505; border: 1px solid var(--accent); padding: 6px; outline: none; }
   .msg-edit-hint { margin-top: 4px; font-family: monospace; font-size: 9px; letter-spacing: 1px; opacity: 0.55; }
   #ctx { position: fixed; z-index: 10002; min-width: 120px; background: #050505; border: 1px solid var(--accent); box-shadow: 0 0 20px rgba(0,255,0,0.15); font-family: monospace; font-size: 11px; letter-spacing: 2px; }
@@ -454,14 +444,17 @@
   /* ── SIGN IN ── */
   #auth { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); z-index: 50; }
   .auth-box { width: 100%; max-width: 360px; }
+  #hint::first-letter, #err::first-letter { text-transform: uppercase; }
+  .copy { font-family: monospace; font-size: 10px; letter-spacing: 2px; color: var(--muted); opacity: .7; }
+  #auth .copy { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; }
   .auth-box .logo { text-align: center; font-size: 18px; margin-bottom: 18px; }
   .auth-box .id-card { padding: 18px 16px 16px; }
   .auth-box .field + .field { margin-top: 12px; }
-  #hint { min-height: 14px; margin-top: 6px; font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  #hint { min-height: 14px; margin-top: 6px; font-size: 9px; letter-spacing: 2px; color: var(--muted);  }
   #hint.bad { color: var(--danger); }
   .auth-row { display: flex; gap: 6px; margin-top: 14px; }
   .auth-row button { flex: 1; padding: 8px 6px; }
-  #err { min-height: 14px; margin-top: 10px; font-size: 9px; letter-spacing: 2px; color: var(--danger); text-transform: uppercase; }
+  #err { min-height: 14px; margin-top: 10px; font-size: 9px; letter-spacing: 2px; color: var(--danger);  }
 
 
   @media (max-width: 700px) {
@@ -479,12 +472,12 @@
     <div class="id-card">
       <div class="field">
         <label for="u">USERNAME</label>
-        <input type="text" id="u" placeholder="CHOOSE A USERNAME..." autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" />
+        <input type="text" id="u" placeholder="Choose a username..." autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" />
       </div>
       <div id="hint"></div>
       <div class="field" style="margin-top:12px">
         <label for="p">PASSWORD</label>
-        <input type="password" id="p" placeholder="PASSWORD..." autocomplete="current-password" maxlength="128" />
+        <input type="password" id="p" placeholder="Password..." autocomplete="current-password" maxlength="128" />
       </div>
       <div class="auth-row">
         <button class="btn btn-primary" id="login">[ SIGN IN ]</button>
@@ -493,6 +486,7 @@
       <div id="err"></div>
     </div>
   </div>
+  <div class="copy">&copy; Jon Stearns 2026</div>
 </div>
 
 <div class="app" id="app" hidden>
@@ -530,21 +524,10 @@
         <div id="dms"></div>
         <div class="field mt-8">
           <label for="dmname">ADD BY USERNAME</label>
-          <input type="text" id="dmname" placeholder="ENTER USERNAME..." autocapitalize="off" spellcheck="false" maxlength="20" />
+          <input type="text" id="dmname" placeholder="Enter username..." autocapitalize="off" spellcheck="false" maxlength="20" />
         </div>
         <button class="btn btn-secondary btn-full mt-8" id="dmadd">[ ADD DM ]</button>
         <button class="btn btn-secondary btn-full mt-8" id="godList" style="display:none">[ LIST SERVERS ]</button>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="sidebar-section">
-        <div class="sidebar-label">NETWORK</div>
-        <div class="net-box">
-          SERVER: WEBCHAT<br>
-          TRANSPORT: WEBSOCKET<br>
-          STORAGE: CLOUDFLARE
-        </div>
       </div>
 
     </div>
@@ -583,7 +566,7 @@
       <div id="mentions" hidden></div>
       <div class="chat-input-row">
         <button class="btn-icon" id="attach" title="Upload a file">📎</button>
-        <input type="text" id="text" placeholder="TYPE MESSAGE..." autocomplete="off" maxlength="2000" />
+        <input type="text" id="text" placeholder="Type message..." autocomplete="off" maxlength="2000" />
         <button class="btn btn-primary" id="sendBtn">SEND</button>
       </div>
 
@@ -614,15 +597,15 @@ var channels = [], dms = [], online = {}, room = "", msgs = {}, unread = {}, isA
 /* ---------- toast / log / status ---------- */
 var tt = 0;
 function toast(m) {
-  var t = $("toast"); t.textContent = m; t.classList.add("show");
+  var t = $("toast"); t.textContent = m.charAt(0).toUpperCase() + m.slice(1); t.classList.add("show");
   clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 2800);
 }
 function log() {}
 function setSig(state, text) { $("sigDot").className = "status-dot sig-" + state; $("sigText").textContent = text; }
 function setStatus(on) { $("statusDot").className = "status-dot" + (on ? " online" : ""); $("statusText").textContent = on ? "ONLINE" : "OFFLINE"; $("ubSub").textContent = on ? "ONLINE" : "OFFLINE"; }
 function copyId() {
-  var done = function () { toast("USERNAME COPIED"); };
-  try { navigator.clipboard.writeText(me).then(done, function () { toast(me.toUpperCase()); }); } catch (e) { toast(me.toUpperCase()); }
+  var done = function () { toast("Username copied"); };
+  try { navigator.clipboard.writeText(me).then(done, function () { toast(me); }); } catch (e) { toast(me); }
 }
 
 /* ---------- sign in ---------- */
@@ -632,7 +615,7 @@ $("u").addEventListener("input", function () {
   var name = $("u").value.trim().toLowerCase(), h = $("hint");
   h.className = ""; h.textContent = "";
   if (!name) return;
-  if (!/^[a-z0-9_]{3,20}$/.test(name)) { h.className = "bad"; h.textContent = "3-20 LETTERS, NUMBERS OR _"; return; }
+  if (!/^[a-z0-9_]{3,20}$/.test(name)) { h.className = "bad"; h.textContent = "3-20 letters, numbers or _"; return; }
   // no live "taken / available" check: the server says "username taken" only when you click CREATE
 });
 
@@ -643,7 +626,7 @@ function auth(kind) {
   fetch(API + "/api/" + kind, { method: "POST", headers: { "Content-Type": "application/json" }, body: body })
     .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "failed"); return j; }); })
     .then(function (j) { token = j.token; sset("webchat-token", token); $("p").value = ""; start(); })
-    .catch(function (e) { $("err").textContent = e.message === "Failed to fetch" ? "CAN'T REACH THE SERVER" : e.message; })
+    .catch(function (e) { $("err").textContent = e.message === "Failed to fetch" ? "Can't reach the server" : e.message; })
     .then(function () { $("login").disabled = $("reg").disabled = false; });
 }
 $("login").onclick = function () { auth("login"); };
@@ -681,7 +664,7 @@ function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
 
 function handle(m) {
   if (m.t === "hello") {
-    me = m.me; isAdmin = !!m.admin; god = m.god || ""; pn = m.prefs || { nicks: {}, blocks: [] }; pn.nicks = pn.nicks || {}; pn.blocks = pn.blocks || []; pfps = m.pfps || {}; servers = (m.servers || []).map(nsv); if (!m.dnames) toast("WORKER IS OUT OF DATE - REDEPLOY worker.js"); bios = m.bios || {}; dnames = m.dnames || {}; allUsers = m.users || []; home = m.home ? nsv(m.home) : nsv({ id: "home", name: "WebChat", owner: "", channels: m.channels }); channels = home.channels; dms = m.dms; online = {};
+    me = m.me; isAdmin = !!m.admin; god = m.god || ""; pn = m.prefs || { nicks: {}, blocks: [] }; pn.nicks = pn.nicks || {}; pn.blocks = pn.blocks || []; pfps = m.pfps || {}; servers = (m.servers || []).map(nsv); if (!m.dnames) toast("Worker is out of date - redeploy worker.js"); bios = m.bios || {}; dnames = m.dnames || {}; allUsers = m.users || []; home = m.home ? nsv(m.home) : nsv({ id: "home", name: "WebChat", owner: "", channels: m.channels }); channels = home.channels; dms = m.dms; online = {};
     m.online.forEach(function (u) { online[u] = 1; });
     $("myId").textContent = dnames[me] || me; $("myAv").dataset.u = me; refreshAvatars(me);
     setSig("ok", "SERVER OK"); setStatus(true);
@@ -694,6 +677,12 @@ function handle(m) {
     if (m.online) online[m.user] = 1; else delete online[m.user];
     if (allUsers.indexOf(m.user) < 0) allUsers.push(m.user);
     renderSide();
+  } else if (m.t === "userdel") {
+    var du = m.user;
+    allUsers = allUsers.filter(function (z) { return z !== du; }); dms = dms.filter(function (z) { return z !== du; });
+    delete online[du]; delete pfps[du]; delete bios[du]; delete dnames[du]; delete pn.nicks[du]; pn.blocks = pn.blocks.filter(function (z) { return z !== du; });
+    Object.keys(msgs).forEach(function (k) { msgs[k] = msgs[k].filter(function (z) { return z.from !== du; }); });
+    if (room === dmRoom(du)) { room = ""; openRoom(lastHome || "c:" + channels[0]); } else refreshNames();
   } else if (m.t === "dms") {
     dms = m.list; renderSide();
     if (m.open) { openRoom(m.open); log("DM OPENED WITH " + title(m.open).slice(2), "ok"); }
@@ -746,7 +735,7 @@ function handle(m) {
     if (msgs[x.room]) msgs[x.room].push(x);
     if (pn.blocks.indexOf(x.from) >= 0) return;
     if (x.room === room) { addMsg(x); idle(); scroll(); }
-    else if (x.from !== me && (x.room.indexOf("/") < 0 || getSv(x.room.slice(2, 10)))) { unread[x.room] = (unread[x.room] || 0) + 1; renderSide(); toast((x.text && new RegExp("(^|\\W)@" + me + "(\\W|$)", "i").test(x.text) ? "MENTIONED BY " : "NEW MESSAGE FROM ") + x.from); }
+    else if (x.from !== me && (x.room.indexOf("/") < 0 || getSv(x.room.slice(2, 10)))) { unread[x.room] = (unread[x.room] || 0) + 1; renderSide(); toast((x.text && new RegExp("(^|\\W)@" + me + "(\\W|$)", "i").test(x.text) ? "Mentioned by " : "New message from ") + dn(x.from, roomSv(x.room))); }
   } else if (m.t === "del") {
     if (msgs[m.room]) msgs[m.room] = msgs[m.room].filter(function (y) { return y.id !== m.id; });
     if (m.room === room) {
@@ -793,7 +782,7 @@ function renderSide() {
     el.oncontextmenu = function (e) { e.preventDefault(); userMenu(e.clientX, e.clientY, p, null); };
     d.appendChild(el);
   });
-  if (!dms.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = "NO DMS YET"; d.appendChild(e); }
+  if (!dms.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = "No DMs yet"; d.appendChild(e); }
 }
 function addDm() {
   var v = $("dmname").value.trim();
@@ -812,19 +801,22 @@ function railItem(label, tip, active, fn) {
 function renderRail() {
   var r = $("rail"), cs = curServer(), sep = function () { var e = document.createElement("div"); e.className = "rail-sep"; r.appendChild(e); };
   r.textContent = "";
-  var hi = railItem("⌂", (home ? home.name : "HOME") + " (RIGHT CLICK FOR SETTINGS)", !cs, function () { openRoom(lastHome || "c:" + channels[0]); });
+  var hi = railItem("⌂", (home ? home.name : "Home") + " (right click for settings)", !cs, function () { openRoom(lastHome || "c:" + channels[0]); });
   if (home && home.icon) { hi.textContent = ""; var him = document.createElement("img"); him.alt = ""; him.src = API + "/api/file/" + home.icon; hi.appendChild(him); }
   hi.oncontextmenu = function (e) { e.preventDefault(); svSettings("home"); };
   r.appendChild(hi);
   sep();
   servers.forEach(function (sv) {
-    var it = railItem(sv.name.charAt(0), sv.name + " (RIGHT CLICK FOR SETTINGS)", cs === sv.id, function () { openRoom("c:" + sv.id + "/" + sv.channels[0]); });
+    var it = railItem(sv.name.charAt(0), sv.name + " (right click for settings)", cs === sv.id, function () { openRoom("c:" + sv.id + "/" + sv.channels[0]); });
     if (sv.icon) { it.textContent = ""; var im = document.createElement("img"); im.alt = ""; im.src = API + "/api/file/" + sv.icon; it.appendChild(im); }
     it.oncontextmenu = function (e) { e.preventDefault(); svSettings(sv.id); };
     r.appendChild(it);
   });
   if (servers.length) sep();
-  r.appendChild(railItem("+", "CREATE OR JOIN A SERVER", false, serverDialog));
+  r.appendChild(railItem("+", "Create or join a server", false, serverDialog));
+  var ab = railItem("", "About", false, aboutDialog); ab.style.marginTop = "auto";
+  var abi = document.createElement("img"); abi.alt = "i"; abi.src = "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%230f0%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%229.5%22/%3E%3Cpath%20d=%22M12%2011v6%22/%3E%3Ccircle%20cx=%2212%22%20cy=%227.6%22%20r=%220.6%22%20fill=%22%230f0%22/%3E%3C/svg%3E"; abi.style.cssText = "width:24px;height:24px;border-radius:0"; ab.appendChild(abi);
+  r.appendChild(ab);
 }
 /* ---------- server settings (right-click a server icon) ---------- */
 var svDlg = null;
@@ -890,17 +882,17 @@ function svOverview(sv, box, own, p) {
   if (sv.icon) { var im = h("img", "", "width:100%;height:100%;object-fit:cover", ic); im.src = API + "/api/file/" + sv.icon; }
   if (own) {
     ic.title = "CHANGE ICON"; ic.onclick = function () { $("svicon").click(); };
-    var nm = svIn(hd, "SERVER NAME", 30); nm.value = sv.name;
+    var nm = svIn(hd, "Server name", 30); nm.value = sv.name;
     svBtn("SAVE", function () { svCfg({ op: "rename", name: nm.value }); }, hd);
     var r2 = svRow(box); svBtn("CHANGE ICON", function () { $("svicon").click(); }, r2);
     if (sv.icon) svBtn("REMOVE ICON", function () { svCfg({ op: "icon", file: null }); }, r2);
   } else h("div", sv.name, "flex:1;font-size:14px", hd);
   svSec(box, "INFO");
   h("div", "OWNER: " + dn(sv.owner, sv) + "   MEMBERS: " + sv.members.length + "   CHANNELS: " + sv.channels.length, "font-family:monospace;font-size:11px;color:var(--muted)", box);
-  if (p.muted) h("div", "YOU ARE MUTED IN THIS SERVER", "font-family:monospace;font-size:11px;color:var(--danger);margin-top:6px", box);
-  if (sv.id === "home") return h("div", "THE HOME SERVER: EVERYONE IS A MEMBER. IT CAN'T BE LEFT OR DELETED.", "font-family:monospace;font-size:10px;opacity:.6;margin-top:12px", box);
+  if (p.muted) h("div", "You are muted in this server", "font-family:monospace;font-size:11px;color:var(--danger);margin-top:6px", box);
+  if (sv.id === "home") return h("div", "This is the home server. Everyone is a member, and it can't be left or deleted.", "font-family:monospace;font-size:10px;opacity:.6;margin-top:12px", box);
   var iv = svRow(box); h("span", "INVITE CODE: " + sv.id, "", iv);
-  svBtn("COPY", function () { try { navigator.clipboard.writeText(sv.id); } catch (e) {} toast("INVITE CODE: " + sv.id); }, iv);
+  svBtn("COPY", function () { try { navigator.clipboard.writeText(sv.id); } catch (e) {} toast("Invite code: " + sv.id); }, iv);
   svSec(box, own ? "DANGER ZONE" : "MEMBERSHIP");
   if (own) svBtn("DELETE SERVER", function () { if (confirm("Delete " + sv.name + " and everything in it? This can't be undone.")) { svCfg({ op: "delsv" }); closeSv(); } }, svRow(box));
   else svBtn("LEAVE SERVER", function () { if (confirm("Leave " + sv.name + "?")) { send({ t: "leavesv", id: sv.id }); closeSv(); } }, svRow(box));
@@ -912,8 +904,8 @@ function svChannels(sv, box) {
     svBtn(lk ? "UNLOCK" : "LOCK", function () { svCfg({ op: "lock", name: ch }); }, r);
     svBtn("DELETE", function () { if (confirm("Delete #" + ch + " and all its messages?")) svCfg({ op: "chdel", name: ch }); }, r);
   });
-  var ca = svRow(box), ci = svIn(ca, "NEW CHANNEL NAME", 20); svBtn("ADD", function () { if (ci.value.trim()) svCfg({ op: "chadd", name: ci.value }); }, ca);
-  h("div", "LOCKED CHANNELS: ONLY THE OWNER AND PEOPLE WITH THE CHANNELS PERMISSION CAN TALK.", "font-family:monospace;font-size:9px;opacity:.6;margin-top:6px", box);
+  var ca = svRow(box), ci = svIn(ca, "New channel name", 20); svBtn("ADD", function () { if (ci.value.trim()) svCfg({ op: "chadd", name: ci.value }); }, ca);
+  h("div", "Locked channels: only the owner and people with the channels permission can talk.", "font-family:monospace;font-size:9px;opacity:.6;margin-top:6px", box);
 }
 function svRoles(sv, box) {
   svSec(box, "ROLES & PERMISSIONS");
@@ -928,7 +920,7 @@ function svRoles(sv, box) {
       cks[pp[0]] = svChk(g, pp[1], src[pp[0]], function () { var o = {}; PERMS.forEach(function (q) { o[q[0]] = cks[q[0]] ? cks[q[0]].checked : false; }); svCfg({ op: "roleset", rid: ro.id, perms: o }); });
     });
   });
-  var ra = svRow(box), ri = svIn(ra, "NEW ROLE NAME", 24); svBtn("ADD ROLE", function () { if (ri.value.trim()) svCfg({ op: "roleadd", name: ri.value }); }, ra);
+  var ra = svRow(box), ri = svIn(ra, "New role name", 24); svBtn("ADD ROLE", function () { if (ri.value.trim()) svCfg({ op: "roleadd", name: ri.value }); }, ra);
 }
 function svMembers(sv, box, own, p) {
   svSec(box, "MEMBERS (" + sv.members.length + ")");
@@ -962,7 +954,7 @@ function svMembers(sv, box, own, p) {
 function svBans(sv, box) {
   svSec(box, "BANNED USERS");
   var l = Object.keys(sv.bans);
-  if (!l.length) h("div", "NO BANS", "font-family:monospace;font-size:11px;color:var(--muted)", box);
+  if (!l.length) h("div", "No bans", "font-family:monospace;font-size:11px;color:var(--muted)", box);
   l.forEach(function (u) {
     var r = svRow(box); h("span", u + "  (BY " + sv.bans[u].by + ")", "flex:1;overflow:hidden;text-overflow:ellipsis", r);
     svBtn("UNBAN", function () { svCfg({ op: "unban", user: u }); }, r);
@@ -980,10 +972,10 @@ $("svicon").onchange = function () {
       fetch(API + "/api/upload", { method: "POST", body: b, headers: { Authorization: "Bearer " + token, "X-Filename": "icon.jpg", "Content-Type": "image/jpeg" } })
         .then(function (r) { return r.json(); })
         .then(function (j) { if (!j.id) throw new Error(); send({ t: "svcfg", id: id, op: "icon", file: j.id }); })
-        .catch(function () { toast("ICON UPLOAD FAILED"); });
+        .catch(function () { toast("Icon upload failed"); });
     }, "image/jpeg", 0.85);
   };
-  img.onerror = function () { toast("NOT A VALID IMAGE"); };
+  img.onerror = function () { toast("Not a valid image"); };
   img.src = u;
 };
 $("godList").onclick = function () { send({ t: "allsv" }); };
@@ -995,15 +987,36 @@ function godList(list) {
   o.onclick = function (e) { if (e.target === o) closeSv(); };
   h("button", "\u2715", "position:absolute;top:8px;right:12px;background:none;border:0;color:var(--accent);font-family:monospace;font-size:18px;cursor:pointer", box).onclick = closeSv;
   h("div", "ALL SERVERS (" + list.length + ")", "font-family:monospace;letter-spacing:2px;color:var(--accent);margin-bottom:10px", box);
-  if (!list.length) h("div", "NO SERVERS CREATED YET", "font-family:monospace;font-size:11px;color:var(--muted)", box);
+  if (!list.length) h("div", "No servers created yet", "font-family:monospace;font-size:11px;color:var(--muted)", box);
   list.forEach(function (v) {
     var r = h("div", "", "display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:monospace;font-size:11px;color:var(--accent);margin:10px 0;border-top:1px solid var(--border);padding-top:8px", box);
     h("span", v.name, "flex:1 1 100%;font-weight:bold;overflow:hidden;text-overflow:ellipsis", r);
     h("span", "CODE: " + v.id + "   OWNER: " + v.owner + "   MEMBERS: " + v.members, "flex:1", r);
-    svBtn("COPY", function () { try { navigator.clipboard.writeText(v.id); } catch (e) {} toast("INVITE CODE: " + v.id); }, r);
+    svBtn("COPY", function () { try { navigator.clipboard.writeText(v.id); } catch (e) {} toast("Invite code: " + v.id); }, r);
     svBtn("OPEN", function () { closeSv(); send({ t: "godsv", id: v.id }); }, r);
     svBtn("SETTINGS", function () { closeSv(); send({ t: "godsv", id: v.id, settings: true }); }, r);
   });
+}
+function aboutDialog() {
+  closeSv();
+  var o = h("div", "", "position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10001;display:flex;align-items:center;justify-content:center", document.body);
+  var box = h("div", "", "position:relative;width:300px;max-width:94vw;background:var(--surface);border:1px solid var(--accent);padding:20px;text-align:center", o);
+  svDlg = { id: "", o: o, box: box, list: true };
+  o.onclick = function (e) { if (e.target === o) closeSv(); };
+  h("button", "\u2715", "position:absolute;top:8px;right:12px;background:none;border:0;color:var(--accent);font-family:monospace;font-size:18px;cursor:pointer", box).onclick = closeSv;
+  h("div", "WEBCHAT", "font-family:monospace;font-size:18px;letter-spacing:3px;color:var(--accent);margin-bottom:4px", box);
+  h("div", "Real-time chat built by Jon Stearns", "font-family:monospace;font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:14px", box);
+  var ab = [
+    ["SERVERS", "Make your own server, share its invite code, and run it with channels, roles and permissions. Right-click a server icon for its settings."],
+    ["HOME", "Everyone is on the home server. It has settings too, but it can't be left or deleted."],
+    ["MESSAGING", "Channels and direct messages with replies, edits, deletes, @mentions and file sharing up to 50 MB."],
+    ["PEOPLE", "Set a display name, bio and profile picture. Right-click anyone to read their bio, give them a private nickname or block them. Server owners can set server nicknames."]
+  ];
+  ab.forEach(function (a) {
+    h("div", a[0], "font-family:monospace;font-size:10px;letter-spacing:2px;color:var(--accent);text-align:left;margin-top:10px", box);
+    h("div", a[1], "font-family:monospace;font-size:11px;line-height:1.5;color:var(--muted);text-align:left", box);
+  });
+  h("div", "\u00A9 Jon Stearns 2026", "font-family:monospace;font-size:10px;letter-spacing:2px;color:var(--muted);opacity:.7;margin-top:16px", box);
 }
 function serverDialog() {
   var o = document.createElement("div");
@@ -1073,7 +1086,7 @@ function profileDialog(u) {
   var q = function (id) { return o.querySelector("#" + id); }, close = function () { o.remove(); document.removeEventListener("keydown", esc); };
   var esc = function (e) { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", esc);
-  q("prAv").appendChild(avatar(u, 72)); q("prName").textContent = dn(u) === u ? u : dn(u) + "  (@" + u + ")"; q("prBio").textContent = bios[u] || "NO BIO YET";
+  q("prAv").appendChild(avatar(u, 72)); q("prName").textContent = dn(u) === u ? u : dn(u) + "  (@" + u + ")"; q("prBio").textContent = bios[u] || "No bio yet";
   if (u === me) q("prDm").remove(); else q("prDm").onclick = function () { close(); send({ t: "dm", user: u }); };
   q("prNo").onclick = close;
   o.onclick = function (e) { if (e.target === o) close(); };
@@ -1086,13 +1099,14 @@ function settingsDialog() {
     '<div class="logo" style="margin-bottom:14px">USER SETTINGS</div>' +
     '<div id="stAv" style="display:flex;justify-content:center;margin-bottom:8px"></div>' +
     '<div class="ub-name" style="text-align:center;font-size:14px;margin-bottom:14px" id="stName"></div>' +
-    '<div class="field"><label>DISPLAY NAME</label><input type="text" id="stDn" maxlength="64" placeholder="ANY TEXT, SYMBOLS, GLYPHS..." autocomplete="off" /></div>' +
+    '<div class="field"><label>DISPLAY NAME</label><input type="text" id="stDn" maxlength="64" placeholder="Any text, symbols, glyphs..." autocomplete="off" /></div>' +
     '<button class="btn btn-primary btn-full mt-8" id="stDnSave">[ SAVE NAME ]</button>' +
-    '<div class="field mt-8"><label>ABOUT ME</label><textarea id="stBio" rows="3" maxlength="190" placeholder="WRITE A SHORT BIO..." style="width:100%;box-sizing:border-box;resize:none;background:#050505;color:var(--accent);border:1px solid var(--border);font-family:monospace;font-size:11px;padding:6px;outline:none"></textarea></div>' +
+    '<div class="field mt-8"><label>ABOUT ME</label><textarea id="stBio" rows="3" maxlength="190" placeholder="Write a short bio..." style="width:100%;box-sizing:border-box;resize:none;background:#050505;color:var(--accent);border:1px solid var(--border);font-family:monospace;font-size:11px;padding:6px;outline:none"></textarea></div>' +
     '<button class="btn btn-primary btn-full mt-8" id="stSave">[ SAVE BIO ]</button>' +
     '<button class="btn btn-secondary btn-full mt-8" id="stPic">[ CHANGE PICTURE ]</button>' +
     '<button class="btn btn-secondary btn-full mt-8" id="stDel">[ REMOVE PICTURE ]</button>' +
-    '<button class="btn btn-ghost btn-full mt-8" id="stOut">[ LOG OUT ]</button></div>';
+    '<button class="btn btn-ghost btn-full mt-8" id="stOut">[ LOG OUT ]</button>' +
+    '<button class="btn btn-ghost btn-full mt-8" id="stDelAcc" style="color:var(--danger)">[ DELETE ACCOUNT ]</button></div>';
   document.body.appendChild(o);
   var q = function (id) { return o.querySelector("#" + id); }, close = function () { o.remove(); document.removeEventListener("keydown", esc); };
   var esc = function (e) { if (e.key === "Escape") close(); };
@@ -1100,14 +1114,36 @@ function settingsDialog() {
   var av = avatar(me, 72); av.style.cursor = "pointer"; av.title = "CHANGE PICTURE"; av.onclick = function () { $("pfpfile").click(); };
   q("stAv").appendChild(av); q("stName").textContent = me;
   q("stPic").onclick = function () { $("pfpfile").click(); };
-  q("stDel").onclick = function () { if (pfps[me]) send({ t: "pfp", id: null }); else toast("NO PICTURE SET"); };
+  q("stDel").onclick = function () { if (pfps[me]) send({ t: "pfp", id: null }); else toast("No picture set"); };
   q("stDn").value = dnames[me] || "";
-  q("stDnSave").onclick = function () { send({ t: "dname", name: q("stDn").value }); toast("DISPLAY NAME SAVED"); };
+  q("stDnSave").onclick = function () { send({ t: "dname", name: q("stDn").value }); toast("Display name saved"); };
   q("stBio").value = bios[me] || "";
-  q("stSave").onclick = function () { send({ t: "bio", bio: q("stBio").value }); toast("BIO SAVED"); };
+  q("stSave").onclick = function () { send({ t: "bio", bio: q("stBio").value }); toast("Bio saved"); };
   q("stOut").onclick = function () { close(); showAuth(); };
+  q("stDelAcc").onclick = function () { close(); deleteAccountDialog(); };
   q("stNo").onclick = close;
   o.onclick = function (e) { if (e.target === o) close(); };
+}
+function deleteAccountDialog() {
+  var o = h("div", "", "position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10003;display:flex;align-items:center;justify-content:center", document.body);
+  var box = h("div", "", "width:320px;max-width:94vw;background:var(--surface);border:1px solid var(--danger);padding:20px", o);
+  h("div", "DELETE ACCOUNT", "font-family:monospace;letter-spacing:2px;color:var(--danger);margin-bottom:10px", box);
+  h("div", "This permanently deletes @" + me + " and frees the username for anyone to take. Your messages, uploaded files, DMs, profile and any servers you own are deleted, and you leave every other server. This can't be undone.", "font-family:monospace;font-size:11px;line-height:1.5;color:var(--muted);margin-bottom:12px", box);
+  var pw = svIn(box, "Enter your password to confirm", 128); pw.type = "password"; pw.style.width = "100%"; pw.style.boxSizing = "border-box"; pw.setAttribute("autocomplete", "current-password");
+  var msg = h("div", "", "min-height:14px;font-family:monospace;font-size:11px;color:var(--danger);margin-top:8px", box);
+  var r = svRow(box), close = function () { o.remove(); }, busy = false;
+  var go = function () {
+    if (busy || !pw.value) return; busy = true; msg.textContent = "";
+    fetch(API + "/api/delete", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ password: pw.value }) })
+      .then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || "delete failed"); }); })
+      .then(function () { close(); showAuth(); $("u").value = ""; $("p").value = ""; $("err").textContent = "Account deleted"; })
+      .catch(function (e) { busy = false; msg.textContent = e.message === "Failed to fetch" ? "Can't reach the server" : e.message; });
+  };
+  var del = svBtn("DELETE FOREVER", go, r); del.style.color = "var(--danger)"; del.style.borderColor = "var(--danger)";
+  svBtn("CANCEL", close, r);
+  pw.onkeydown = function (e) { e.stopPropagation(); if (e.key === "Enter") go(); else if (e.key === "Escape") close(); };
+  o.onclick = function (e) { if (e.target === o) close(); };
+  pw.focus();
 }
 $("setBtn").onclick = settingsDialog;
 $("myAv").onclick = settingsDialog;
@@ -1116,18 +1152,18 @@ $("pfpfile").onchange = function () {
   var f = $("pfpfile").files[0]; $("pfpfile").value = "";
   if (!f) return;
   var url = URL.createObjectURL(f), im = new Image();
-  im.onerror = function () { URL.revokeObjectURL(url); toast("THAT ISN'T A PICTURE"); };
+  im.onerror = function () { URL.revokeObjectURL(url); toast("That isn't a picture"); };
   im.onload = function () {
     URL.revokeObjectURL(url);
     var N = 128, c = document.createElement("canvas"); c.width = c.height = N;
     var side = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - side) / 2, sy = (im.naturalHeight - side) / 2;
     var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(im, sx, sy, side, side, 0, 0, N, N); // square crop from the middle
     c.toBlob(function (b) {
-      if (!b) return toast("PICTURE FAILED");
+      if (!b) return toast("Picture failed");
       fetch(API + "/api/upload", { method: "POST", body: b, headers: { Authorization: "Bearer " + token, "X-Filename": "pfp.jpg", "Content-Type": "image/jpeg" } })
         .then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || "upload failed"); return j; }); })
         .then(function (j) { send({ t: "pfp", id: j.id }); })
-        .catch(function (e) { toast((e.message === "Failed to fetch" ? "upload failed" : e.message).toUpperCase()); });
+        .catch(function (e) { toast(e.message === "Failed to fetch" ? "upload failed" : e.message); });
     }, "image/jpeg", 0.9);
   };
   im.src = url;
@@ -1162,7 +1198,7 @@ function replyQuote(r) {
   q.textContent = "↪ " + dn(r.from) + ": " + (r.text || "[file]");
   q.onclick = function () {
     var t = document.querySelector('.msg[data-id="' + r.id + '"]');
-    if (!t) return toast("ORIGINAL MESSAGE NOT LOADED");
+    if (!t) return toast("Original message not loaded");
     t.scrollIntoView({ block: "center" }); t.classList.add("flash"); setTimeout(function () { t.classList.remove("flash"); }, 1200);
   };
   return q;
@@ -1192,7 +1228,7 @@ function buildMsg(x) {
       fileBlobUrl(fid, ty).then(function (u) {
         var a = document.createElement("a"); a.href = u; a.download = fname;
         document.body.appendChild(a); a.click(); a.remove();
-      }).catch(function () { toast("DOWNLOAD FAILED"); });
+      }).catch(function () { toast("Download failed"); });
     };
     b.appendChild(l);
   }
@@ -1235,7 +1271,7 @@ function askText(title, val, max, cb) {
   var o = h("div", "", "position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10003;display:flex;align-items:center;justify-content:center", document.body);
   var box = h("div", "", "width:300px;max-width:94vw;background:var(--surface);border:1px solid var(--accent);padding:20px", o);
   h("div", title, "font-family:monospace;font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:10px;word-break:break-word", box);
-  var i = svIn(box, "LEAVE EMPTY TO REMOVE", max); i.style.width = "100%"; i.style.boxSizing = "border-box"; i.value = val || "";
+  var i = svIn(box, "Leave empty to remove", max); i.style.width = "100%"; i.style.boxSizing = "border-box"; i.value = val || "";
   var r = svRow(box), close = function () { o.remove(); }, go = function () { var v = i.value.trim(); close(); cb(v); };
   svBtn("SAVE", go, r); svBtn("CANCEL", close, r);
   i.onkeydown = function (e) { e.stopPropagation(); if (e.key === "Enter") go(); else if (e.key === "Escape") close(); };
@@ -1253,7 +1289,7 @@ function userMenu(px, py, u, svCtx) {
   var sv = svCtx === undefined ? roomSv(room) : svCtx, blocked = pn.blocks.indexOf(u) >= 0;
   var hd = document.createElement("div"); hd.className = "hd"; hd.onclick = function (e) { e.stopPropagation(); };
   var nm = document.createElement("div"); nm.style.cssText = "font-weight:bold;color:var(--accent);margin-bottom:4px"; nm.textContent = dn(u, sv) + (dn(u, sv) !== u ? "  (@" + u + ")" : "") + (u === god ? "  [GOD]" : "");
-  var bio = document.createElement("div"); bio.style.cssText = "color:var(--muted);font-size:11px"; bio.textContent = bios[u] || "NO BIO YET";
+  var bio = document.createElement("div"); bio.style.cssText = "color:var(--muted);font-size:11px"; bio.textContent = bios[u] || "No bio yet";
   hd.appendChild(nm); hd.appendChild(bio); c.appendChild(hd);
   item("PROFILE", function () { profileDialog(u); });
   if (u !== me) {
@@ -1284,7 +1320,7 @@ function startEdit(x, d) {
       e.preventDefault();
       var v = ta.value.trim();
       if (v === (x.text || "")) return cancel();
-      if (!v && !x.file) return toast("MESSAGE CAN'T BE EMPTY");
+      if (!v && !x.file) return toast("Message can't be empty");
       send({ t: "edit", room: x.room, id: x.id, ts: x.ts, text: v });
       cancel(); // shows the old text for a split second until the server confirms
     }
@@ -1296,7 +1332,7 @@ function scroll() { var m = $("msgs"); m.scrollTop = m.scrollHeight; }
 
 function setReply(x) {
   replyTo = { id: x.id, from: x.from, text: (x.text || (x.file ? x.file.name : "")).slice(0, 100) };
-  var b = $("replybar"); b.textContent = "↪ REPLYING TO " + x.from.toUpperCase() + ": " + replyTo.text;
+  var b = $("replybar"); b.textContent = "↪ Replying to " + dn(x.from) + ": " + replyTo.text;
   var c = document.createElement("span"); c.textContent = "[ ✕ ]"; c.onclick = clearReply; b.appendChild(c);
   b.hidden = false; $("text").focus();
 }
@@ -1330,13 +1366,13 @@ $("attach").onclick = function () { $("file").click(); };
 $("file").onchange = function () {
   var f = $("file").files[0]; $("file").value = "";
   if (!f || !room) return;
-  if (f.size > MAX_FILE) { toast("MAX FILE SIZE IS 50 MB"); return log("FILE TOO BIG: " + f.name, "err"); }
+  if (f.size > MAX_FILE) { toast("Max file size is 50 MB"); return log("FILE TOO BIG: " + f.name, "err"); }
   var r = room, cap = $("text").value.trim();
   log("UPLOADING " + f.name + " (" + size(f.size) + ")...", "warn");
   fetch(API + "/api/upload", { method: "POST", body: f, headers: { Authorization: "Bearer " + token, "X-Filename": encodeURIComponent(f.name), "Content-Type": f.type || "application/octet-stream" } })
     .then(function (res) { return res.json().then(function (j) { if (!res.ok) throw new Error(j.error || "upload failed"); return j; }); })
     .then(function (j) { send({ t: "send", room: r, text: cap, file: j, reply: replyTo || undefined }); clearReply(); if (cap) $("text").value = ""; log("UPLOADED " + f.name, "ok"); })
-    .catch(function (e) { var m = e.message === "Failed to fetch" ? "upload failed" : e.message; toast(m.toUpperCase()); log(m, "err"); });
+    .catch(function (e) { var m = e.message === "Failed to fetch" ? "upload failed" : e.message; toast(m); log(m, "err"); });
 };
 
 /* ---------- go ---------- */
