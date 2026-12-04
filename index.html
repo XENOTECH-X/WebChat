@@ -760,7 +760,10 @@ function handle(m) {
     if (msgs[x.room]) msgs[x.room].push(x);
     if (pn.blocks.indexOf(x.from) >= 0) return;
     if (x.room === room) { addMsg(x); idle(); scroll(); }
-    else if (x.from !== me && pn.mutes.indexOf(x.from) < 0 && (x.room.indexOf("/") < 0 || getSv(x.room.slice(2, 10)))) { unread[x.room] = (unread[x.room] || 0) + 1; renderSide(); toast((x.text && new RegExp("(^|\\W)@" + me + "(\\W|$)", "i").test(x.text) ? "Mentioned by " : "New message from ") + dn(x.from, roomSv(x.room))); }
+    else if (x.from !== me && pn.mutes.indexOf(x.from) < 0 && (x.room.indexOf("/") < 0 || getSv(x.room.slice(2, 10)))) {
+      var ping = x.text && new RegExp("(^|\\W)@" + me + "(\\W|$)", "i").test(x.text); // only dms and @mentions notify
+      if (x.room.slice(0, 2) === "d:" || ping) { unread[x.room] = (unread[x.room] || 0) + 1; renderSide(); toast((ping ? "Mentioned by " : "New message from ") + dn(x.from, roomSv(x.room))); }
+    }
   } else if (m.t === "del") {
     if (msgs[m.room]) msgs[m.room] = msgs[m.room].filter(function (y) { return y.id !== m.id; });
     if (m.room === room) {
@@ -920,7 +923,7 @@ function svOverview(sv, box, own, p) {
   svBtn("COPY", function () { try { navigator.clipboard.writeText(sv.id); } catch (e) {} toast("Invite code: " + sv.id); }, iv);
   svSec(box, own ? "DANGER ZONE" : "MEMBERSHIP");
   if (own) svBtn("DELETE SERVER", function () { if (confirm("Delete " + sv.name + " and everything in it? This can't be undone.")) { svCfg({ op: "delsv" }); closeSv(); } }, svRow(box));
-  else svBtn("LEAVE SERVER", function () { if (confirm("Leave " + sv.name + "?")) { send({ t: "leavesv", id: sv.id }); closeSv(); } }, svRow(box));
+  if (sv.owner !== me && sv.members.indexOf(me) >= 0) svBtn("LEAVE SERVER", function () { if (confirm("Leave " + sv.name + "?")) { send({ t: "leavesv", id: sv.id }); closeSv(); } }, svRow(box));
 }
 function svChannels(sv, box) {
   svSec(box, "CHANNELS");
