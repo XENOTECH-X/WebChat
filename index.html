@@ -612,6 +612,7 @@ function infoIcon() {
 }
 
 var token = sget("webchat-token"), me = "", ws = null, got = false, retry = 0;
+var more = {}, oldPending = "";
 var actx = null;
 function pingSound() { // short two-note beep; works in background tabs once the page has had a click or keypress
   try {
@@ -767,7 +768,14 @@ function handle(m) {
     openRoom("c:" + m.sv.id + "/" + m.sv.channels[0]);
     if (m.settings) svSettings(m.sv.id);
   } else if (m.t === "hist") {
-    msgs[m.room] = m.msgs;
+    if (m.older) { // older page from scrolling up: prepend it and keep the view where it was
+      oldPending = ""; more[m.room] = !!m.more;
+      var have = {}; (msgs[m.room] || []).forEach(function (z) { have[z.id] = 1; });
+      msgs[m.room] = m.msgs.filter(function (z) { return !have[z.id]; }).concat(msgs[m.room] || []);
+      if (m.room === room) { var box = $("msgs"), oh = box.scrollHeight; box.textContent = ""; msgs[room].forEach(addMsg); box.scrollTop = box.scrollHeight - oh; }
+      return;
+    }
+    msgs[m.room] = m.msgs; more[m.room] = !!m.more;
     if (m.room === room) renderMsgs();
   } else if (m.t === "msg") {
     var x = m.msg;
@@ -1092,7 +1100,7 @@ function title(r) {
   }
   return "@ " + r.slice(2).split("|").filter(function (x) { return x !== me; })[0]; }
 function openRoom(r) {
-  room = r; unread[r] = 0; clearReply(); if (!curServer()) lastHome = r;
+  room = r; oldPending = ""; unread[r] = 0; clearReply(); if (!curServer()) lastHome = r;
   $("roomTab").textContent = title(r);
   renderSide();
   if (msgs[r]) renderMsgs(); else { $("msgs").textContent = ""; $("idle").hidden = true; send({ t: "hist", room: r }); }
@@ -1412,6 +1420,11 @@ function startEdit(x, d) {
 function idle() { $("idle").hidden = !!(msgs[room] && msgs[room].length); }
 function renderMsgs() { $("msgs").textContent = ""; (msgs[room] || []).forEach(addMsg); idle(); scroll(); }
 function scroll() { var m = $("msgs"); m.scrollTop = m.scrollHeight; }
+$("msgs").addEventListener("scroll", function () { // all the way up: ask for older saved messages
+  var l = msgs[room];
+  if (this.scrollTop > 5 || !l || !l.length || !more[room] || oldPending) return;
+  oldPending = room; send({ t: "hist", room: room, before: String(l[0].ts).padStart(13, "0") + "-" + l[0].id });
+});
 
 function setReply(x) {
   replyTo = { id: x.id, from: x.from, text: (x.text || (x.file ? x.file.name : "")).slice(0, 100) };
