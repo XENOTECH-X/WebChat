@@ -1202,6 +1202,7 @@ function deleteAccountDialog() {
       .catch(function (e) { busy = false; msg.textContent = e.message === "Failed to fetch" ? "Can't reach the server" : e.message; });
   };
   var del = svBtn("DELETE FOREVER", go, r); del.style.color = "var(--danger)"; del.style.borderColor = "var(--danger)";
+  del.onmouseenter = function () { del.style.background = "rgba(255,85,85,.12)"; }; del.onmouseleave = function () { del.style.background = ""; };
   svBtn("CANCEL", close, r);
   pw.onkeydown = function (e) { e.stopPropagation(); if (e.key === "Enter") go(); else if (e.key === "Escape") close(); };
   o.onclick = function (e) { if (e.target === o) close(); };
