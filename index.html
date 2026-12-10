@@ -109,6 +109,12 @@
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
   /* ── SERVER RAIL ── */
+  /* universal scrollbar: thin, green, transparent track (applies everywhere, incl. dialogs and the members tab) */
+  * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
   .rail { border-right: 1px solid var(--border); background: #000; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; overflow-y: auto; scrollbar-width: none; }
   .rail-i { position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--border); background: #050505; color: var(--accent); font-family: monospace; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-transform: uppercase; user-select: none; transition: border-radius .15s, background .15s; }
   .rail-i:hover, .rail-i.active { border-radius: 14px; background: var(--accent-glow); border-color: var(--accent); }
@@ -726,7 +732,7 @@ function handle(m) {
     renderSide();
   } else if (m.t === "userdis") {
     disabledUsers = disabledUsers.filter(function (z) { return z !== m.user; });
-    if (m.on !== false) { disabledUsers.push(m.user); delete online[m.user]; }
+    if (m.on !== false) { disabledUsers.push(m.user); delete online[m.user]; Object.keys(msgs).forEach(function (k) { msgs[k] = msgs[k].filter(function (z) { return z.from !== m.user; }); }); }
     toast("@" + m.user + (m.on !== false ? " is now disabled" : " is enabled again")); refreshNames();
     if (svDlg && svDlg.tab === "members") renderSv();
   } else if (m.t === "userdel") {
@@ -1057,7 +1063,7 @@ $("svicon").onchange = function () {
 };
 $("godList").onclick = function () { send({ t: "allsv" }); };
 function setDisabled(u, on) {
-  if (on ? confirm("Disable @" + u + "?\n\nThey are signed out right now and can't sign in, send messages or be messaged, in any server or DM. Their old messages stay. You can enable them again from the same place.") : true) send({ t: "disable", user: u, on: on });
+  if (on ? confirm("Disable @" + u + "?\n\nThey are signed out right now and can't sign in, send messages or be messaged, in any server or DM. ALL their messages and files are deleted everywhere, and that can't be restored. You can enable the account again later from the same place.") : true) send({ t: "disable", user: u, on: on });
 }
 function godList(list) {
   closeSv();
