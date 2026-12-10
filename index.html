@@ -629,7 +629,7 @@ function pingSound() { // short two-note beep; works in background tabs once the
   } catch (e) {}
 }
 ["click", "keydown"].forEach(function (ev) { document.addEventListener(ev, function () { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} }, { once: false }); });
-var channels = [], dms = [], online = {}, room = "", msgs = {}, unread = {}, isAdmin = false, pfps = {}, servers = [], allUsers = [], replyTo = null, mList = [], lastHome = "", bios = {}, dnames = {}, home = null, god = "", pn = { nicks: {}, blocks: [], mutes: [] }, stDlg = null;
+var channels = [], dms = [], online = {}, room = "", msgs = {}, unread = {}, isAdmin = false, pfps = {}, servers = [], allUsers = [], replyTo = null, mList = [], lastHome = "", bios = {}, dnames = {}, home = null, disabledUsers = [], god = "", pn = { nicks: {}, blocks: [], mutes: [] }, stDlg = null;
 
 /* ---------- toast / log / status ---------- */
 var tt = 0;
@@ -699,7 +699,8 @@ function connect() {
   setSig("connecting", "SERVER...");
   ws = new WebSocket(API.replace(/^http/, "ws") + "/ws?token=" + encodeURIComponent(token));
   ws.onmessage = function (e) { var m = JSON.parse(e.data); got = true; retry = 0; handle(m); };
-  ws.onclose = function () {
+  ws.onclose = function (e) {
+    if (e && e.reason === "disabled") { showAuth(); $("err").textContent = "This account has been disabled"; return; }
     if (!got) return showAuth();           // rejected: token is no good
     setSig("err", "RECONNECTING"); setStatus(false);
     log("CONNECTION LOST — RECONNECTING...", "warn");
@@ -710,7 +711,7 @@ function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
 
 function handle(m) {
   if (m.t === "hello") {
-    me = m.me; isAdmin = !!m.admin; god = m.god || ""; pn = m.prefs || { nicks: {}, blocks: [], mutes: [] }; pn.nicks = pn.nicks || {}; pn.blocks = pn.blocks || []; pn.mutes = pn.mutes || []; pfps = m.pfps || {}; servers = (m.servers || []).map(nsv); if (!m.dnames) toast("Worker is out of date - redeploy worker.js"); bios = m.bios || {}; dnames = m.dnames || {}; allUsers = m.users || []; home = m.home ? nsv(m.home) : nsv({ id: "home", name: "WebChat", owner: "", channels: m.channels }); channels = home.channels; dms = m.dms; online = {};
+    me = m.me; isAdmin = !!m.admin; god = m.god || ""; pn = m.prefs || { nicks: {}, blocks: [], mutes: [] }; pn.nicks = pn.nicks || {}; pn.blocks = pn.blocks || []; pn.mutes = pn.mutes || []; pfps = m.pfps || {}; servers = (m.servers || []).map(nsv); if (!m.dnames) toast("Worker is out of date - redeploy worker.js"); bios = m.bios || {}; dnames = m.dnames || {}; allUsers = m.users || []; disabledUsers = m.disabled || []; home = m.home ? nsv(m.home) : nsv({ id: "home", name: "WebChat", owner: "", channels: m.channels }); channels = home.channels; dms = m.dms; online = {};
     m.online.forEach(function (u) { online[u] = 1; });
     $("myId").textContent = dnames[me] || me; $("myAv").dataset.u = me; refreshAvatars(me);
     setSig("ok", "SERVER OK"); setStatus(true);
@@ -723,6 +724,11 @@ function handle(m) {
     if (m.online) online[m.user] = 1; else delete online[m.user];
     if (allUsers.indexOf(m.user) < 0) allUsers.push(m.user);
     renderSide();
+  } else if (m.t === "userdis") {
+    disabledUsers = disabledUsers.filter(function (z) { return z !== m.user; });
+    if (m.on !== false) { disabledUsers.push(m.user); delete online[m.user]; }
+    toast("@" + m.user + (m.on !== false ? " is now disabled" : " is enabled again")); refreshNames();
+    if (svDlg && svDlg.tab === "members") renderSv();
   } else if (m.t === "userdel") {
     var du = m.user;
     allUsers = allUsers.filter(function (z) { return z !== du; }); dms = dms.filter(function (z) { return z !== du; });
@@ -992,11 +998,15 @@ function svRoles(sv, box) {
 function svMembers(sv, box, own, p) {
   svSec(box, "MEMBERS (" + sv.members.length + ")");
   if (god && sv.members.indexOf(god) < 0) h("div", dn(god, sv) + " (@" + god + ") \u00B7 GOD", "font-family:monospace;font-size:11px;color:var(--accent);margin:8px 0;font-weight:bold", box);
+  var q = svIn(svRow(box), "Search accounts...", 40), rows = [];
+  q.oninput = function () { var t = q.value.trim().toLowerCase().replace(/^@/, ""); rows.forEach(function (x) { x.r.style.display = !t || x.k.indexOf(t) >= 0 ? "flex" : "none"; }); };
   sv.members.forEach(function (u) {
     var r = h("div", "", "display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:monospace;font-size:11px;color:var(--accent);margin:8px 0", box);
+    rows.push({ r: r, k: (u + " " + dn(u, sv)).toLowerCase() });
     var muted = svPerm(sv, u).muted;
     r.oncontextmenu = function (e) { e.preventDefault(); userMenu(e.clientX, e.clientY, u, sv); };
-    h("span", dn(u, sv) + " (@" + u + ")" + (u === god ? " \u00B7 GOD" : "") + (u === sv.owner ? " \u00B7 OWNER" : "") + (muted ? " \u00B7 MUTED" : ""), "flex:1 1 100%;overflow:hidden;text-overflow:ellipsis", r);
+    h("span", dn(u, sv) + " (@" + u + ")" + (u === god ? " \u00B7 GOD" : "") + (u === sv.owner ? " \u00B7 OWNER" : "") + (muted ? " \u00B7 MUTED" : "") + (disabledUsers.indexOf(u) >= 0 ? " \u00B7 DISABLED" : ""), "flex:1 1 100%;overflow:hidden;text-overflow:ellipsis", r);
+    if (me === god && isAdmin && u !== god && u !== me) { var dis = disabledUsers.indexOf(u) >= 0; svBtn(dis ? "ENABLE ACCOUNT" : "DISABLE ACCOUNT", function () { setDisabled(u, !dis); }, r); }
     if (u === god || u === me || (u === sv.owner && me !== god) || (!own && svIsMod(sv, u))) return;
     var sty = "background:#050505;color:var(--accent);border:1px solid var(--border);font-family:monospace;font-size:10px;max-width:120px";
     if (own) {
@@ -1046,6 +1056,9 @@ $("svicon").onchange = function () {
   img.src = u;
 };
 $("godList").onclick = function () { send({ t: "allsv" }); };
+function setDisabled(u, on) {
+  if (on ? confirm("Disable @" + u + "?\n\nThey are signed out right now and can't sign in, send messages or be messaged, in any server or DM. Their old messages stay. You can enable them again from the same place.") : true) send({ t: "disable", user: u, on: on });
+}
 function godList(list) {
   closeSv();
   var o = h("div", "", "position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10001;display:flex;align-items:center;justify-content:center", document.body);
@@ -1414,18 +1427,19 @@ function userMenu(px, py, u, svCtx) {
   }
   var sv = svCtx === undefined ? roomSv(room) : svCtx, blocked = pn.blocks.indexOf(u) >= 0;
   var hd = document.createElement("div"); hd.className = "hd"; hd.onclick = function (e) { e.stopPropagation(); };
-  var nm = document.createElement("div"); nm.style.cssText = "font-weight:bold;color:var(--accent);margin-bottom:4px"; nm.textContent = dn(u, sv) + (dn(u, sv) !== u ? "  (@" + u + ")" : "") + (u === god ? "  [GOD]" : (svRank(sv, u) ? "  [" + svRank(sv, u) + "]" : ""));
+  var nm = document.createElement("div"); nm.style.cssText = "font-weight:bold;color:var(--accent);margin-bottom:4px"; nm.textContent = dn(u, sv) + (dn(u, sv) !== u ? "  (@" + u + ")" : "") + (u === god ? "  [GOD]" : (svRank(sv, u) ? "  [" + svRank(sv, u) + "]" : "")) + (disabledUsers.indexOf(u) >= 0 ? "  [DISABLED]" : "");
   var bio = document.createElement("div"); bio.style.cssText = "color:var(--muted);font-size:11px"; bio.textContent = bios[u] || "No bio yet";
   hd.appendChild(nm); hd.appendChild(bio); c.appendChild(hd);
   item("PROFILE", function () { profileDialog(u); });
   if (u !== me) {
-    item("SEND DM", function () { send({ t: "dm", user: u }); });
+    if (disabledUsers.indexOf(u) < 0) item("SEND DM", function () { send({ t: "dm", user: u }); });
     item("NICKNAME", function () { askText("NICKNAME FOR @" + u + " (ONLY YOU SEE IT)", pn.nicks[u] || "", 32, function (v) { send({ t: "pnick", user: u, name: v }); }); });
     item(blocked ? "UNBLOCK" : "BLOCK", function () { send({ t: "block", user: u, on: !blocked }); }, !blocked);
     var muted = pn.mutes.indexOf(u) >= 0;
     item(muted ? "UNMUTE" : "MUTE", function () { send({ t: "pmute", user: u, on: !muted }); });
     if (dms.indexOf(u) >= 0) item("DELETE DM", function () { if (confirm("Delete your DM with " + dn(u, null) + "? This clears the chat for you only. They keep their copy.")) send({ t: "deldm", user: u }); }, true);
   }
+  if (me === god && isAdmin && u !== me) { var dis = disabledUsers.indexOf(u) >= 0; item(dis ? "ENABLE ACCOUNT" : "DISABLE ACCOUNT", function () { setDisabled(u, !dis); }, !dis); }
   if (sv && (sv.owner === me || me === god) && (u !== god || me === god)) item("SERVER NICKNAME", function () { askText("SERVER NICKNAME FOR @" + u, (sv.nicks && sv.nicks[u]) || "", 32, function (v) { send({ t: "svcfg", id: sv.id, op: "nick", user: u, name: v }); }); });
   document.body.appendChild(c);
   c.style.left = Math.max(4, Math.min(px, innerWidth - c.offsetWidth - 4)) + "px";
